@@ -1,31 +1,45 @@
-// Muitas combinações duplicadas
-class AudioWindows {
-  play() {
-    console.log("Reproduzindo áudio no Windows");
+class WindowsRenderer {
+  renderPlay(type) {
+    console.log(`Reproduzindo ${type} no Windows`);
   }
 }
 
-class AudioLinux {
-  play() {
-    console.log("Reproduzindo áudio no Linux");
+class LinuxRenderer {
+  renderPlay(type) {
+    console.log(`Reproduzindo ${type} no Linux`);
   }
 }
 
-class VideoWindows {
-  play() {
-    console.log("Reproduzindo vídeo no Windows");
+class Type {
+  constructor(renderer) {
+    this.renderer = renderer;
   }
 }
 
-class VideoLinux {
+class Audio extends Type {
   play() {
-    console.log("Reproduzindo vídeo no Linux");
+    this.renderer.renderPlay("áudio");
+  }
+}
+
+class Video extends Type{
+  play() {
+    this.renderer.renderPlay("vídeo");
   }
 }
 
 // Cliente
-const a1 = new AudioWindows();
-a1.play();
+const windows = new WindowsRenderer();
+const linux = new LinuxRenderer();
 
-const v1 = new VideoLinux();
-v1.play();
+const c1 = new Audio(windows);
+c1.play();
+
+const c2 = new Audio(linux);
+c2.play();
+
+const s1 = new Video(windows);
+s1.play();
+
+const s2 = new Video(linux);
+s2.play();
